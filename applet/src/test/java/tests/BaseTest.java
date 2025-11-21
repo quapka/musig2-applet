@@ -22,7 +22,7 @@ public class BaseTest {
     private static String APPLET_AID = "01ffff04050607081101";
     private static byte APPLET_AID_BYTE[] = Util.hexStringToByteArray(APPLET_AID);
 
-    protected CardType cardType = CardType.JCARDSIMLOCAL;
+    protected CardType cardType = CardType.PHYSICAL;
 
     protected boolean simulateStateful = false;
     protected CardManager statefulCard = null;
@@ -68,7 +68,7 @@ public class BaseTest {
         // System.setProperty("com.licel.jcardsim.randomdata.secure", "1");
 
         runCfg.setTestCardType(cardType);
-        runCfg.setTargetReaderIndex(0);
+        runCfg.setTargetReaderIndex(2);
 
         if (cardType == CardType.REMOTE){
             runCfg.setRemoteAddress("http://127.0.0.1:9901");
